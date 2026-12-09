@@ -78,7 +78,8 @@ public:
         static_assert(traits::format == value_formats::String);
         // DEBT: Do 'bad' bit rather than assert/assume.  Unless we decide that
         // Presumptious mode is really that strict
-        assert(parent_->write_header(n, string.size()));
+        [[maybe_unused]] bool written = parent_->write_header(n, string.size());
+        assert(written);
         parent_->provider_.rdbuf().xsputn(reinterpret_cast<const_pointer>(string.data()), string.size());
         return *this;
     }
@@ -173,7 +174,8 @@ public:
     {
         // DEBT: Do 'bad' bit to be more recognizable as ostream-like, presuming
         // Presumptious mode is that strict
-        assert(write_header(oh.number, oh.length));
+        [[maybe_unused]] bool written = write_header(oh.number, oh.length);
+        assert(written);
 
         return *this;
     }
